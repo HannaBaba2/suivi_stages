@@ -68,11 +68,13 @@ comprenez, et la soutenance de fin de semestre porte sur *votre* dépôt et *vot
 
 ## État du dépôt
 
-Le code s'arrête à la fin de la séance Tests et TDD : le modèle de données du suivi des
-stages dans `stages/models/`, entièrement administrable, et quatre pages publiques — la liste et
+Le code s'arrête à la fin de la séance Formulaires : le modèle de données du suivi des
+stages dans `stages/models/`, entièrement administrable, et des pages publiques — la liste et
 le détail des offres, la liste et le détail des entreprises — bâties sur un gabarit commun.
-Chaque offre affiche ses places restantes. Une suite de tests pytest couvre le tout, dont un test
-marqué `xfail` qui consigne un défaut connu, à réparer à la séance Formulaires.
+Chaque offre affiche ses places restantes. Trois formulaires font entrer des données : publier une
+offre pour une entreprise (une offre qui finit avant de commencer est refusée), candidater à une
+offre, retenir ou refuser une candidature. Personne ne s'authentifie encore : n'importe qui peut
+tout faire, au nom de n'importe qui. Une suite de tests pytest couvre les modèles et les pages.
 La convention de stage et l'évaluation arriveront plus tard, avec les séances qui en ont besoin.
 
 `uv run manage.py loaddata demo` charge des entreprises, des étudiants, des offres et quelques

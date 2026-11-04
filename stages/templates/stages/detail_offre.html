@@ -21,7 +21,7 @@
         <strong>complète</strong> ({{ offre.nb_places }} place{{ offre.nb_places|pluralize }})
       {% endif %}
     </dd>
-    <dt>Candidatures reçues</dt><dd>{{ candidatures }}</dd>
+    <dt>Candidatures reçues</dt><dd>{{ candidatures_nb }}</dd>
     <dt>Compétences demandées</dt>
     <dd>
       {% for competence in offre.competences.all %}
@@ -34,6 +34,33 @@
 
   <h2>Description</h2>
   <p>{{ offre.description }}</p>
+
+  <h2>Candidatures</h2>
+
+  <ul>
+    {% for candidature in offre.candidatures.all %}
+      <li>
+        {{ candidature.date_depot }} - {{ candidature.etudiant.matricule }}
+        {% if candidature.statut == 'deposee' %}
+          <form method="post" action="{% url 'stages:changer_statut_candidature' candidature.pk %}">
+            {% csrf_token %}
+            <button name="statut" value="refusee">Refuser ❌</button>
+            <button name="statut" value="retenue">Retenir ✅</button>
+          </form>
+        {% elif candidature.statut == 'refusee' %}
+          - <em>Refusée ! 😭</em>
+        {% elif candidature.statut == 'retenue' %}
+          - <em>Retenue ! 🥳</em>
+        {% endif %}
+      </li>
+    {% empty %}
+      <li class="discret">aucune candidature</li>
+    {% endfor %}
+  </ul>
+
+  <p>
+    <a href="{% url 'stages:candidater' offre.pk 1 %}">Candidater !</a>
+  </p>
 
   <p><a href="{% url 'stages:liste_offres' %}">Retour aux offres</a></p>
 {% endblock %}

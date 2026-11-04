@@ -6,11 +6,6 @@ from django.core.exceptions import ValidationError
 from stages.models import Offre
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Aucune règle ne compare encore les deux dates : à réparer "
-    "à la séance Formulaires, avec clean().",
-)
 def test_une_offre_qui_finit_avant_de_commencer_est_refusee(entreprise):
     offre = Offre(
         entreprise=entreprise,

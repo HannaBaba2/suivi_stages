@@ -1,7 +1,9 @@
 from django.db.models import Count, Q
-from django.shortcuts import get_object_or_404, render
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
 
-from ..models import Candidature, Offre
+from ..forms import OffreForm
+from ..models import Candidature, Entreprise, Offre
 
 
 def liste_offres(request):
@@ -22,11 +24,41 @@ def liste_offres(request):
 
 def detail_offre(request, pk):
     offre = get_object_or_404(
-        Offre.objects.select_related("entreprise").prefetch_related("competences"),
+        Offre.objects.select_related("entreprise").prefetch_related(
+            "competences",
+            "candidatures",
+            "candidatures__etudiant",
+        ),
         pk=pk,
     )
     return render(
         request,
         "stages/detail_offre.html",
-        {"offre": offre, "candidatures": offre.candidatures.count()},
+        {"offre": offre, "candidatures_nb": offre.candidatures.count()},
+    )
+
+
+def publier_offre(
+    request: HttpRequest,
+    entreprise_id: int,
+) -> HttpResponse:
+    entreprise = get_object_or_404(Entreprise, pk=entreprise_id)
+
+    if request.method == "POST":
+        form = OffreForm(request.POST)
+        if form.is_valid():
+            offre = form.save(commit=False)
+            offre.entreprise = entreprise
+            offre.save()
+            form.save_m2m()
+
+            return redirect("stages:detail_offre", offre.pk)
+
+    else:
+        form = OffreForm()
+
+    return render(
+        request,
+        "stages/publier_offre.html",
+        {"entreprise": entreprise, "form": form},
     )

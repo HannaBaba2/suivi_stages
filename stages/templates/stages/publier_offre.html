@@ -1,0 +1,17 @@
+{% extends "stages/base.html" %}
+
+{% block titre %}{{ entreprise.nom }} - Publication d'une offre{% endblock %}
+
+{% block contenu %}
+
+<h1>Nouvelle offre</h1>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form }}
+
+  <button>Publier</button>
+
+</form>
+
+{% endblock contenu %}

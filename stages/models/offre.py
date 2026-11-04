@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 
 from .competence import Competence
@@ -19,6 +20,15 @@ class Offre(models.Model):
         blank=True,
         verbose_name="compétences demandées",
     )
+
+    def clean(self):
+        if self.date_debut and self.date_fin and self.date_debut >= self.date_fin:
+            raise ValidationError(
+                {
+                    "date_debut": "Le stage doit avoir une date de début antérieure à la date de fin",
+                    "date_fin": "Le stage doit avoir une date de fin postérieure à la date de début",
+                }
+            )
 
     class Meta:
         ordering = ["-date_debut", "titre"]
