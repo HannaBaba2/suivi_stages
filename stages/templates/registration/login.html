@@ -1,0 +1,12 @@
+{% extends "stages/base.html" %}
+
+{% block titre %}Connexion{% endblock %}
+
+{% block contenu %}
+   <h1>Connexion</h1>
+   <form method="POST">
+    {% csrf_token %}
+    {{ form }}
+    <button>Se connecter</button>
+   </form>
+{% endblock %}
