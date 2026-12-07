@@ -1,6 +1,7 @@
 import datetime
 
 import pytest
+from django.contrib.auth.models import User
 
 from stages.models import Competence, Entreprise, Etudiant, Offre
 
@@ -33,6 +34,7 @@ def offre(entreprise):
 def etudiants(db):
     return [
         Etudiant.objects.create(
+            user=User.objects.create_user(username=f"IF--{numero:03}"),
             nom=nom,
             prenom=prenom,
             sexe=sexe,
