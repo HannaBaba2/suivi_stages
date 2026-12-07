@@ -1,13 +1,20 @@
 import datetime
 
 import pytest
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Group, Permission, User
 
-from stages.models import Competence, Entreprise, Etudiant, Offre
+from stages.models import Competence, Entreprise, Etudiant, Offre, TuteurEntreprise
 
 
 @pytest.fixture
-def entreprise(db):
+def groupe_etudiant(db) -> Group:
+    groupe = Group.objects.create(name="etudiants")
+    groupe.permissions.set([Permission.objects.get(codename="add_candidature")])
+    return groupe
+
+
+@pytest.fixture
+def entreprise(db) -> Entreprise:
     return Entreprise.objects.create(
         nom="Sokodé Numérique",
         ville="Sokodé",
@@ -17,7 +24,7 @@ def entreprise(db):
 
 
 @pytest.fixture
-def offre(entreprise):
+def offre(entreprise) -> Offre:
     offre = Offre.objects.create(
         entreprise=entreprise,
         titre="Développeur Django junior",
@@ -31,23 +38,40 @@ def offre(entreprise):
 
 
 @pytest.fixture
-def etudiants(db):
-    return [
-        Etudiant.objects.create(
-            user=User.objects.create_user(username=f"IF--{numero:03}"),
-            nom=nom,
-            prenom=prenom,
-            sexe=sexe,
-            date_naissance=datetime.date(2004, 1, 1),
-            email=f"{prenom.lower()}@ifnti.example",
-            matricule=f"IF-{numero:03}",
-            promotion=2027,
+def etudiants(db, groupe_etudiant):
+    etudiants = []
+    for numero, (prenom, nom, sexe) in enumerate(
+        [
+            ("Afi", "Mensah", "F"),
+            ("Kodjo", "Agbeko", "M"),
+            ("Yawa", "Tchalla", "F"),
+        ]
+    ):
+        etudiants.append(
+            Etudiant.objects.create(
+                user=User.objects.create_user(username=f"IF--{numero:03}"),
+                nom=nom,
+                prenom=prenom,
+                sexe=sexe,
+                date_naissance=datetime.date(2004, 1, 1),
+                email=f"{prenom.lower()}@ifnti.example",
+                matricule=f"IF-{numero:03}",
+                promotion=2027,
+            )
         )
-        for numero, (prenom, nom, sexe) in enumerate(
-            [
-                ("Afi", "Mensah", "F"),
-                ("Kodjo", "Agbeko", "M"),
-                ("Yawa", "Tchalla", "F"),
-            ]
-        )
-    ]
+
+    groupe_etudiant.user_set.set(etudiant.user for etudiant in etudiants)
+    return etudiants
+
+
+@pytest.fixture
+def tuteur(entreprise):
+    return TuteurEntreprise(
+        user=User.objects.create_user(username="Super tuteur"),
+        entreprise=entreprise,
+        nom="Tuteur",
+        prenom="Abdoul",
+        sexe="M",
+        date_naissance=datetime.date(1984, 1, 1),
+        email="abdoul@entreprise.example",
+    )

@@ -58,9 +58,11 @@
     {% endfor %}
   </ul>
 
-  <p>
-    <a href="{% url 'stages:candidater' offre.pk 1 %}">Candidater !</a>
-  </p>
+  {% if perms.stages.add_candidature %}
+    <p>
+      <a href="{% url 'stages:candidater' offre.pk %}">Candidater !</a>
+    </p>
+  {% endif %}
 
   <p><a href="{% url 'stages:liste_offres' %}">Retour aux offres</a></p>
 {% endblock %}

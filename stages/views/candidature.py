@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required, permission_required
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -5,12 +6,10 @@ from ..forms import CandidatureForm, StatutCandidatureForm
 from ..models import Candidature, Etudiant, Offre
 
 
-def candidater(
-    request: HttpRequest,
-    offre_id: int,
-    etudiant_id: int,
-) -> HttpResponse:
-    etudiant = get_object_or_404(Etudiant, pk=etudiant_id)
+@login_required
+@permission_required("stages.add_candidature", raise_exception=True)
+def candidater(request: HttpRequest, offre_id: int) -> HttpResponse:
+    etudiant = get_object_or_404(Etudiant, user=request.user)
     offre = get_object_or_404(Offre, pk=offre_id)
 
     if request.method == "POST":
