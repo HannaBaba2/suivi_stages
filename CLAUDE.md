@@ -62,8 +62,8 @@ Authentification et droits sont en place pour les candidatures et la publication
 - Le **filtrage par propriété** se fait dans la requête : `changer_statut_candidature` fait un
   `get_object_or_404(..., offre__entreprise__tuteurs__user=request.user)` — un tuteur d'une autre
   entreprise obtient un 404, pas un 403.
-- `publier_offre` fait de même : `get_object_or_404(Entreprise, ..., tuteurs__user=request.user)`,
-  donc un tuteur ne publie que pour sa propre entreprise (404 sinon).
+- `publier_offre` n'a pas d'identifiant dans l'URL : `get_object_or_404(Entreprise, tuteurs__user=request.user)`
+  déduit l'entreprise du tuteur connecté, qui ne publie donc que pour la sienne (404 s'il n'est tuteur d'aucune).
 - `candidater` retrouve l'étudiant par `request.user`, jamais par un champ du formulaire.
 
 Les autres vues ne sont pas encore protégées : le README décrit

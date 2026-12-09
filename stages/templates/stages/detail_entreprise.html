@@ -22,10 +22,5 @@
     {% endfor %}
   </ul>
 
-  <p>
-    <a href="{% url 'stages:publier_offre' entreprise.pk %}">
-      Publier une offre pour {{ entreprise.nom }}
-    </a>
-  </p>
   <p><a href="{% url 'stages:liste_entreprises' %}">Retour aux entreprises</a></p>
 {% endblock %}

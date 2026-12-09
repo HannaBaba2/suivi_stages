@@ -5,6 +5,12 @@
 {% block contenu %}
   <h1>Offres de stage</h1>
 
+  {% if perms.stages.add_offre and user.tuteurentreprise %}
+    <p>
+      <a class="bouton" href="{% url 'stages:publier_offre' %}">Créer une offre</a>
+    </p>
+  {% endif %}
+
   <table>
     <thead>
       <tr>

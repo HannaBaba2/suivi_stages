@@ -41,13 +41,9 @@ def detail_offre(request, pk):
 
 @login_required
 @permission_required("stages.add_offre", raise_exception=True)
-def publier_offre(
-    request: HttpRequest,
-    entreprise_id: int,
-) -> HttpResponse:
-    entreprise = get_object_or_404(
-        Entreprise, pk=entreprise_id, tuteurs__user=request.user
-    )
+def publier_offre(request: HttpRequest) -> HttpResponse:
+    # L'entreprise se déduit du tuteur connecté, jamais de l'URL.
+    entreprise = get_object_or_404(Entreprise, tuteurs__user=request.user)
 
     if request.method == "POST":
         form = OffreForm(request.POST)
