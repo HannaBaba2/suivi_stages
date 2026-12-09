@@ -55,16 +55,18 @@ Une seule app Django, `stages` (projet : `suivi_stages`), URLs sous le namespace
 
 ### Autorisations
 
-Authentification et droits sont en place pour les candidatures, via **groupes + permissions** Django :
-- groupe `etudiants` → `add_candidature` ; groupe `tuteurs` → `change_candidature`
+Authentification et droits sont en place pour les candidatures et la publication d'offres, via **groupes + permissions** Django :
+- groupe `etudiants` → `add_candidature` ; groupe `tuteurs` → `change_candidature` et `add_offre`
   (ces groupes ne sont créés que par les fixtures de test ; ils ne sont pas dans une migration).
 - `@login_required` + `@permission_required(..., raise_exception=True)` (403 sans la permission).
 - Le **filtrage par propriété** se fait dans la requête : `changer_statut_candidature` fait un
   `get_object_or_404(..., offre__entreprise__tuteurs__user=request.user)` — un tuteur d'une autre
   entreprise obtient un 404, pas un 403.
+- `publier_offre` fait de même : `get_object_or_404(Entreprise, ..., tuteurs__user=request.user)`,
+  donc un tuteur ne publie que pour sa propre entreprise (404 sinon).
 - `candidater` retrouve l'étudiant par `request.user`, jamais par un champ du formulaire.
 
-Les autres vues (publier une offre, etc.) ne sont pas encore protégées : le README décrit
+Les autres vues ne sont pas encore protégées : le README décrit
 l'état voulu à chaque tag ; le mettre à jour quand une séance fait évoluer le code.
 
 ### Logique métier

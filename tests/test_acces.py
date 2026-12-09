@@ -1,6 +1,6 @@
 from django.urls import reverse
 
-from stages.models import Candidature
+from stages.models import Candidature, Offre
 
 
 def test_un_anonyme_est_renvoyé_à_la_connexion(client, offre):
@@ -100,3 +100,54 @@ def test_un_etudiant_ne_peut_pas_changer_le_statut_d_une_candidature(
     assert response.status_code == 403
     candidature.refresh_from_db()
     assert candidature.statut == Candidature.Statut.DEPOSEE
+
+
+DONNEES_OFFRE = {
+    "titre": "Stage Python",
+    "description": "Un stage.",
+    "date_debut": "2027-04-05",
+    "date_fin": "2027-06-25",
+    "nb_places": 1,
+}
+
+
+def test_un_anonyme_ne_peut_pas_publier_une_offre(client, entreprise):
+    response = client.post(
+        reverse("stages:publier_offre", args=[entreprise.pk]), DONNEES_OFFRE
+    )
+
+    assert response.status_code == 302
+    assert response.headers["Location"].startswith("/accounts/login")
+    assert not Offre.objects.filter(titre="Stage Python").exists()
+
+
+def test_un_etudiant_ne_peut_pas_publier_une_offre(client, entreprise, etudiants):
+    client.force_login(etudiants[0].user)
+    response = client.post(
+        reverse("stages:publier_offre", args=[entreprise.pk]), DONNEES_OFFRE
+    )
+
+    assert response.status_code == 403
+    assert not Offre.objects.filter(titre="Stage Python").exists()
+
+
+def test_un_tuteur_publie_une_offre_pour_son_entreprise(client, entreprise, tuteur):
+    client.force_login(tuteur.user)
+    response = client.post(
+        reverse("stages:publier_offre", args=[entreprise.pk]), DONNEES_OFFRE
+    )
+
+    assert response.status_code == 302
+    assert Offre.objects.get(titre="Stage Python").entreprise == entreprise
+
+
+def test_un_tuteur_ne_peut_pas_publier_pour_une_autre_entreprise(
+    client, entreprise, tuteur_concurrent
+):
+    client.force_login(tuteur_concurrent.user)
+    response = client.post(
+        reverse("stages:publier_offre", args=[entreprise.pk]), DONNEES_OFFRE
+    )
+
+    assert response.status_code == 404
+    assert not Offre.objects.filter(titre="Stage Python").exists()

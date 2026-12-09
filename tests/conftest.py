@@ -17,7 +17,9 @@ def groupe_etudiant(db) -> Group:
 @pytest.fixture
 def groupe_tuteur(db) -> Group:
     groupe = Group.objects.create(name="tuteurs")
-    groupe.permissions.set([Permission.objects.get(codename="change_candidature")])
+    groupe.permissions.set(
+        Permission.objects.filter(codename__in=["change_candidature", "add_offre"])
+    )
     groupe.save()
     return groupe
 
