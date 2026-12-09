@@ -81,3 +81,22 @@ def test_un_anonyme_ne_peut_pas_changer_le_statut_d_une_candidature(
     assert response.headers["Location"].startswith("/accounts/login")
     candidature.refresh_from_db()
     assert candidature.statut == Candidature.Statut.DEPOSEE
+
+
+def test_un_etudiant_ne_peut_pas_changer_le_statut_d_une_candidature(
+    client, etudiants, offre
+):
+    candidature = Candidature.objects.create(
+        etudiant=etudiants[0],
+        offre=offre,
+    )
+
+    client.force_login(etudiants[0].user)
+    response = client.post(
+        reverse("stages:changer_statut_candidature", args=[candidature.pk]),
+        {"statut": "retenue"},
+    )
+
+    assert response.status_code == 403
+    candidature.refresh_from_db()
+    assert candidature.statut == Candidature.Statut.DEPOSEE

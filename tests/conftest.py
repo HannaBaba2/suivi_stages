@@ -15,6 +15,14 @@ def groupe_etudiant(db) -> Group:
 
 
 @pytest.fixture
+def groupe_tuteur(db) -> Group:
+    groupe = Group.objects.create(name="tuteurs")
+    groupe.permissions.set([Permission.objects.get(codename="change_candidature")])
+    groupe.save()
+    return groupe
+
+
+@pytest.fixture
 def entreprise(db) -> Entreprise:
     entreprise = Entreprise.objects.create(
         nom="Sokodé Numérique",
@@ -69,7 +77,7 @@ def etudiants(db, groupe_etudiant):
 
 
 @pytest.fixture
-def tuteur(entreprise):
+def tuteur(entreprise, groupe_tuteur):
     tuteur = TuteurEntreprise(
         user=User.objects.create_user(username="Super tuteur"),
         entreprise=entreprise,
@@ -80,11 +88,12 @@ def tuteur(entreprise):
         email="abdoul@entreprise.example",
     )
     tuteur.save()
+    groupe_tuteur.user_set.add(tuteur.user)
     return tuteur
 
 
 @pytest.fixture
-def tuteur_concurrent(db):
+def tuteur_concurrent(db, groupe_tuteur):
     entreprise_concurrente = Entreprise.objects.create(
         nom="Kara Numérique",
         ville="Kara",
@@ -101,4 +110,5 @@ def tuteur_concurrent(db):
         email="abdoul@entreprise_concurrente.example",
     )
     concurrent.save()
+    groupe_tuteur.user_set.add(concurrent.user)
     return concurrent

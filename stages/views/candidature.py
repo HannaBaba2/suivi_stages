@@ -33,6 +33,7 @@ def candidater(request: HttpRequest, offre_id: int) -> HttpResponse:
 
 
 @login_required
+@permission_required("stages.change_candidature", raise_exception=True)
 def changer_statut_candidature(
     request: HttpRequest,
     candidature_id: int,
