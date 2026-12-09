@@ -30,3 +30,54 @@ def test_un_tuteur_ne_peut_pas_candidater(client, offre, tuteur):
     )
 
     assert response.status_code == 403
+
+
+def test_un_tuteur_peut_approuver_une_candidature(client, tuteur, etudiants, offre):
+    candidature = Candidature.objects.create(
+        etudiant=etudiants[0],
+        offre=offre,
+    )
+
+    client.force_login(tuteur.user)
+    response = client.post(
+        reverse("stages:changer_statut_candidature", args=[candidature.pk]),
+        {"statut": "retenue"},
+    )
+
+    assert response.status_code == 302
+
+
+def test_un_tuteur_concurrent_ne_peut_pas_approuver_une_candidature(
+    client, tuteur_concurrent, etudiants, offre
+):
+    candidature = Candidature.objects.create(
+        etudiant=etudiants[0],
+        offre=offre,
+    )
+
+    client.force_login(tuteur_concurrent.user)
+    response = client.post(
+        reverse("stages:changer_statut_candidature", args=[candidature.pk]),
+        {"statut": "retenue"},
+    )
+
+    assert response.status_code == 404
+
+
+def test_un_anonyme_ne_peut_pas_changer_le_statut_d_une_candidature(
+    client, etudiants, offre
+):
+    candidature = Candidature.objects.create(
+        etudiant=etudiants[0],
+        offre=offre,
+    )
+
+    response = client.post(
+        reverse("stages:changer_statut_candidature", args=[candidature.pk]),
+        {"statut": "retenue"},
+    )
+
+    assert response.status_code == 302
+    assert response.headers["Location"].startswith("/accounts/login")
+    candidature.refresh_from_db()
+    assert candidature.statut == Candidature.Statut.DEPOSEE
