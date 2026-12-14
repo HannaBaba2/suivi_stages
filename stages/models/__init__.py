@@ -7,6 +7,7 @@ from .offre import Offre
 from .personne import Personne
 from .stage import Stage
 from .tuteur_entreprise import TuteurEntreprise
+from .convention import Convention
 
 __all__ = [
     "Candidature",
@@ -18,4 +19,5 @@ __all__ = [
     "Personne",
     "Stage",
     "TuteurEntreprise",
+    "Convention",
 ]

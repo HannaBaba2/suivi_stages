@@ -1,5 +1,4 @@
 from django.contrib import admin
-
 from .models import (
     Candidature,
     Competence,
@@ -9,6 +8,7 @@ from .models import (
     Offre,
     Stage,
     TuteurEntreprise,
+    Convention,
 )
 
 
@@ -55,3 +55,10 @@ class CandidatureAdmin(admin.ModelAdmin):
 @admin.register(Stage)
 class StageAdmin(admin.ModelAdmin):
     list_display = ["sujet", "candidature", "tuteur_entreprise", "enseignant_referent"]
+
+
+
+@admin.register(Convention)
+class ConventionAdmin(admin.ModelAdmin):
+    list_display = ("numero", "stage", "date_de_signature")
+    readonly_fields = ("numero",)
