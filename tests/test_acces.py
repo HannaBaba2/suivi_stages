@@ -45,6 +45,8 @@ def test_un_tuteur_peut_approuver_une_candidature(client, tuteur, etudiants, off
     )
 
     assert response.status_code == 302
+    candidature.refresh_from_db()
+    assert candidature.statut == Candidature.Statut.RETENUE
 
 
 def test_un_tuteur_concurrent_ne_peut_pas_approuver_une_candidature(
