@@ -1,0 +1,17 @@
+{% extends 'stages/base.html' %}
+
+{% block titre %}
+    Candidature à l'offre {{ offre.titre }}
+{% endblock titre %}
+
+{% block contenu %}
+<h1>Offre : {{ offre.titre }}</h1>
+<h1>Étudiant : {{ etudiant.nom }} {{ etudiant.prenom }}</h1>
+<form action="" method="post">
+    {% csrf_token %}
+    {{form}}
+
+    <button>Postuler</button>
+        
+</form>
+{% endblock contenu %}

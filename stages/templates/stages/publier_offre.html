@@ -1,0 +1,16 @@
+{% extends 'stages/base.html' %}
+
+{% block titre %}
+    Publication d'une offre
+{% endblock titre %}
+
+{% block contenu %}
+<h1>Nouvelle Offre</h1>
+<form action="" method="post">
+    {% csrf_token %}
+    {{form}}
+
+    <button>Publier</button>
+        
+</form>
+{% endblock contenu %}

@@ -1,0 +1,45 @@
+{% extends 'stages/base.html' %}
+
+{% block titre %}
+    Détails d'une Candidature
+{% endblock titre %}
+
+{% block contenu %}
+<div class="offre-container">
+    <p class="page-title">Détail d'une Candidature</p>
+
+    <div class="offre-card">
+        <h2>{{ candidature.offre.titre }}</h2>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="label">Entreprise</span>
+                
+                <a href="{% url 'stages:detail_entreprise' candidature.offre.entreprise.id %}" class="badge">
+                    {{ candidature.offre.entreprise }}
+                </a>
+            </div>
+
+            <div class="info-item">
+                <span class="label">Offre</span>
+                <a href="{% url 'stages:detail_entreprise' candidature.offre.entreprise.id %}" class="badge">
+                    <span class="valeur">{{ candidature.offre.titre }}</span>
+                </a>
+            </div>
+
+            <div class="info-item">
+                <span class="label">Etudiant</span>
+                <span class="valeur">{{ candidature.etudiant.nom }} {{ candidature.etudiant.prenom }}</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">Matricule</span>
+                <span class="valeur">{{ candidature.etudiant.matricule }}</span>
+            </div>
+
+        </div>
+
+        <a href="javascript:history.back()" class="btn-retour">← Retour</a>
+    </div>
+</div>
+{% endblock contenu %}
