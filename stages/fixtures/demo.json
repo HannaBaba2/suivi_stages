@@ -1,5 +1,209 @@
 [
 {
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "username": "IFNTI-2024-001",
+    "email": "afi.mensah@etudiant.ifnti.example",
+    "password": "pbkdf2_sha256$1000000$zeYlJSIvBRGc658Wcbki12$wxgxn/qdOMw/6HYF6d00WdNDN4Q8rxztthb0JoQLEww=",
+    "first_name": "Afi",
+    "last_name": "Mensah",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "username": "IFNTI-2024-002",
+    "email": "kossi.agbeko@etudiant.ifnti.example",
+    "password": "pbkdf2_sha256$1000000$zeYlJSIvBRGc658Wcbki12$wxgxn/qdOMw/6HYF6d00WdNDN4Q8rxztthb0JoQLEww=",
+    "first_name": "Kossi",
+    "last_name": "Agbéko",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 3,
+  "fields": {
+    "username": "IFNTI-2024-003",
+    "email": "abla.kpodar@etudiant.ifnti.example",
+    "password": "pbkdf2_sha256$1000000$zeYlJSIvBRGc658Wcbki12$wxgxn/qdOMw/6HYF6d00WdNDN4Q8rxztthb0JoQLEww=",
+    "first_name": "Abla",
+    "last_name": "Kpodar",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 4,
+  "fields": {
+    "username": "IFNTI-2024-004",
+    "email": "komlan.adjakly@etudiant.ifnti.example",
+    "password": "pbkdf2_sha256$1000000$zeYlJSIvBRGc658Wcbki12$wxgxn/qdOMw/6HYF6d00WdNDN4Q8rxztthb0JoQLEww=",
+    "first_name": "Komlan",
+    "last_name": "Adjakly",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 5,
+  "fields": {
+    "username": "IFNTI-2024-005",
+    "email": "yawa.tchalla@etudiant.ifnti.example",
+    "password": "pbkdf2_sha256$1000000$zeYlJSIvBRGc658Wcbki12$wxgxn/qdOMw/6HYF6d00WdNDN4Q8rxztthb0JoQLEww=",
+    "first_name": "Yawa",
+    "last_name": "Tchalla",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 6,
+  "fields": {
+    "username": "IFNTI-2024-006",
+    "email": "mawuli.dossou@etudiant.ifnti.example",
+    "password": "pbkdf2_sha256$1000000$zeYlJSIvBRGc658Wcbki12$wxgxn/qdOMw/6HYF6d00WdNDN4Q8rxztthb0JoQLEww=",
+    "first_name": "Mawuli",
+    "last_name": "Dossou",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 7,
+  "fields": {
+    "username": "IFNTI-2023-007",
+    "email": "akouvi.amegee@etudiant.ifnti.example",
+    "password": "pbkdf2_sha256$1000000$zeYlJSIvBRGc658Wcbki12$wxgxn/qdOMw/6HYF6d00WdNDN4Q8rxztthb0JoQLEww=",
+    "first_name": "Akouvi",
+    "last_name": "Amégee",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 8,
+  "fields": {
+    "username": "IFNTI-2023-008",
+    "email": "pakabalo.tchedre@etudiant.ifnti.example",
+    "password": "pbkdf2_sha256$1000000$zeYlJSIvBRGc658Wcbki12$wxgxn/qdOMw/6HYF6d00WdNDN4Q8rxztthb0JoQLEww=",
+    "first_name": "Pakabalo",
+    "last_name": "Tchédré",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 9,
+  "fields": {
+    "username": "IFNTI-2023-009",
+    "email": "enyonam.lawson@etudiant.ifnti.example",
+    "password": "pbkdf2_sha256$1000000$zeYlJSIvBRGc658Wcbki12$wxgxn/qdOMw/6HYF6d00WdNDN4Q8rxztthb0JoQLEww=",
+    "first_name": "Enyonam",
+    "last_name": "Lawson",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 10,
+  "fields": {
+    "username": "IFNTI-2024-010",
+    "email": "tchilalo.bakali@etudiant.ifnti.example",
+    "password": "pbkdf2_sha256$1000000$zeYlJSIvBRGc658Wcbki12$wxgxn/qdOMw/6HYF6d00WdNDN4Q8rxztthb0JoQLEww=",
+    "first_name": "Tchilalo",
+    "last_name": "Bakali",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 11,
+  "fields": {
+    "username": "nadege.akakpo@ifnti.example",
+    "email": "nadege.akakpo@ifnti.example",
+    "password": "pbkdf2_sha256$1000000$nzPIWXfrnuW3uHCmxurPsw$vH02FI+z6qkLY05nGRcHS2ZA5WHVAJ3fqv36wRX5qos=",
+    "first_name": "Nadège",
+    "last_name": "Akakpo",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 12,
+  "fields": {
+    "username": "folly.amouzou@ifnti.example",
+    "email": "folly.amouzou@ifnti.example",
+    "password": "pbkdf2_sha256$1000000$nzPIWXfrnuW3uHCmxurPsw$vH02FI+z6qkLY05nGRcHS2ZA5WHVAJ3fqv36wRX5qos=",
+    "first_name": "Folly",
+    "last_name": "Amouzou",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 13,
+  "fields": {
+    "username": "ibrahim.ouro-djobo@ifnti.example",
+    "email": "ibrahim.ouro-djobo@ifnti.example",
+    "password": "pbkdf2_sha256$1000000$nzPIWXfrnuW3uHCmxurPsw$vH02FI+z6qkLY05nGRcHS2ZA5WHVAJ3fqv36wRX5qos=",
+    "first_name": "Ibrahim",
+    "last_name": "Ouro-Djobo",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 14,
+  "fields": {
+    "username": "ayele.kouassi@tuteur.example",
+    "email": "ayele.kouassi@tuteur.example",
+    "password": "pbkdf2_sha256$1000000$vXlkHWEazAnGAZeD4AyQRN$HA6nuPnUh856BiVzFwkFDiymyQeNH5SErN/4ufDBONQ=",
+    "first_name": "Ayélé",
+    "last_name": "Kouassi",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 15,
+  "fields": {
+    "username": "kodjo.attiogbé@tuteur.example",
+    "email": "kodjo.attiogbé@tuteur.example",
+    "password": "pbkdf2_sha256$1000000$vXlkHWEazAnGAZeD4AyQRN$HA6nuPnUh856BiVzFwkFDiymyQeNH5SErN/4ufDBONQ=",
+    "first_name": "Kodjo",
+    "last_name": "Attiogbé",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 16,
+  "fields": {
+    "username": "essowe.pali@tuteur.example",
+    "email": "essowe.pali@tuteur.example",
+    "password": "pbkdf2_sha256$1000000$vXlkHWEazAnGAZeD4AyQRN$HA6nuPnUh856BiVzFwkFDiymyQeNH5SErN/4ufDBONQ=",
+    "first_name": "Essowè",
+    "last_name": "Pali",
+    "is_active": true
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 17,
+  "fields": {
+    "username": "adjoa.sossou@tuteur.example",
+    "email": "adjoa.sossou@tuteur.example",
+    "password": "pbkdf2_sha256$1000000$vXlkHWEazAnGAZeD4AyQRN$HA6nuPnUh856BiVzFwkFDiymyQeNH5SErN/4ufDBONQ=",
+    "first_name": "Adjoa",
+    "last_name": "Sossou",
+    "is_active": true
+  }
+},
+{
   "model": "stages.competence",
   "pk": 1,
   "fields": {
@@ -70,7 +274,8 @@
       2,
       6,
       1
-    ]
+    ],
+    "user": 1
   }
 },
 {
@@ -88,7 +293,8 @@
       7,
       1,
       3
-    ]
+    ],
+    "user": 2
   }
 },
 {
@@ -105,7 +311,8 @@
     "competences": [
       4,
       5
-    ]
+    ],
+    "user": 3
   }
 },
 {
@@ -122,7 +329,8 @@
     "competences": [
       7,
       8
-    ]
+    ],
+    "user": 4
   }
 },
 {
@@ -141,7 +349,8 @@
       6,
       1,
       3
-    ]
+    ],
+    "user": 5
   }
 },
 {
@@ -158,7 +367,8 @@
     "competences": [
       6,
       5
-    ]
+    ],
+    "user": 6
   }
 },
 {
@@ -175,7 +385,8 @@
     "competences": [
       1,
       3
-    ]
+    ],
+    "user": 7
   }
 },
 {
@@ -193,7 +404,8 @@
       6,
       7,
       8
-    ]
+    ],
+    "user": 8
   }
 },
 {
@@ -210,7 +422,8 @@
     "competences": [
       4,
       1
-    ]
+    ],
+    "user": 9
   }
 },
 {
@@ -224,7 +437,8 @@
     "email": "tchilalo.bakali@etudiant.ifnti.example",
     "matricule": "IFNTI-2024-010",
     "promotion": 2027,
-    "competences": []
+    "competences": [],
+    "user": 10
   }
 },
 {
@@ -554,7 +768,8 @@
     "prenom": "Nadège",
     "sexe": "F",
     "date_naissance": "1982-09-17",
-    "email": "nadege.akakpo@ifnti.example"
+    "email": "nadege.akakpo@ifnti.example",
+    "user": 11
   }
 },
 {
@@ -565,7 +780,8 @@
     "prenom": "Folly",
     "sexe": "M",
     "date_naissance": "1976-04-03",
-    "email": "folly.amouzou@ifnti.example"
+    "email": "folly.amouzou@ifnti.example",
+    "user": 12
   }
 },
 {
@@ -576,7 +792,8 @@
     "prenom": "Ibrahim",
     "sexe": "M",
     "date_naissance": "1985-12-21",
-    "email": "ibrahim.ouro-djobo@ifnti.example"
+    "email": "ibrahim.ouro-djobo@ifnti.example",
+    "user": 13
   }
 },
 {
@@ -588,7 +805,8 @@
     "sexe": "F",
     "date_naissance": "1984-03-12",
     "email": "ayele.kouassi@tuteur.example",
-    "entreprise": 2
+    "entreprise": 2,
+    "user": 14
   }
 },
 {
@@ -600,7 +818,8 @@
     "sexe": "M",
     "date_naissance": "1979-11-02",
     "email": "kodjo.attiogbé@tuteur.example",
-    "entreprise": 5
+    "entreprise": 5,
+    "user": 15
   }
 },
 {
@@ -612,7 +831,8 @@
     "sexe": "M",
     "date_naissance": "1988-06-25",
     "email": "essowe.pali@tuteur.example",
-    "entreprise": 4
+    "entreprise": 4,
+    "user": 16
   }
 },
 {
@@ -624,7 +844,8 @@
     "sexe": "F",
     "date_naissance": "1990-01-08",
     "email": "adjoa.sossou@tuteur.example",
-    "entreprise": 6
+    "entreprise": 6,
+    "user": 17
   }
 },
 {
