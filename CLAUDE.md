@@ -57,8 +57,10 @@ Une seule app Django, `stages` (projet : `suivi_stages`), URLs sous le namespace
 
 Authentification et droits sont en place pour les candidatures et la publication d'offres, via **groupes + permissions** Django :
 - groupe `etudiants` → `add_candidature` ; groupe `tuteurs` → `change_candidature` et `add_offre`
-  (ces groupes ne sont créés que par les fixtures de test ; ils ne sont pas dans une migration).
+  (créés par la commande `uv run manage.py creer_groupes`, idempotente, qui y range aussi les
+  comptes existants ; les fixtures de test les créent de leur côté).
 - `@login_required` + `@permission_required(..., raise_exception=True)` (403 sans la permission).
+- `LOGIN_URL = "login"` : les vues d'authentification sont sous `/comptes/`, pas `/accounts/`.
 - Le **filtrage par propriété** se fait dans la requête : `changer_statut_candidature` fait un
   `get_object_or_404(..., offre__entreprise__tuteurs__user=request.user)` — un tuteur d'une autre
   entreprise obtient un 404, pas un 403.

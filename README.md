@@ -28,6 +28,7 @@ cd ifnti_django_projet
 uv sync                                   # crée l'environnement et installe les dépendances
 uv run manage.py migrate                  # crée la base SQLite locale
 uv run manage.py loaddata demo            # facultatif : un jeu de données de démonstration
+uv run manage.py creer_groupes            # les groupes et leurs permissions
 uv run manage.py createsuperuser          # votre compte d'administration
 uv run manage.py runserver
 ```
@@ -68,15 +69,18 @@ comprenez, et la soutenance de fin de semestre porte sur *votre* dépôt et *vot
 
 ## État du dépôt
 
-Le code s'arrête à la fin de la séance Formulaires : le modèle de données du suivi des
-stages dans `stages/models/`, entièrement administrable, et des pages publiques — la liste et
-le détail des offres, la liste et le détail des entreprises — bâties sur un gabarit commun.
-Chaque offre affiche ses places restantes. Trois formulaires font entrer des données : publier une
-offre pour une entreprise (une offre qui finit avant de commencer est refusée), candidater à une
-offre, retenir ou refuser une candidature. Personne ne s'authentifie encore : n'importe qui peut
-tout faire, au nom de n'importe qui. Une suite de tests pytest couvre les modèles et les pages.
-La convention de stage et l'évaluation arriveront plus tard, avec les séances qui en ont besoin.
+Le code s'arrête à la fin du TP Autorisations : le modèle de données du suivi des stages dans
+`stages/models/`, entièrement administrable, et des pages publiques — la liste et le détail des
+offres, la liste et le détail des entreprises — bâties sur un gabarit commun. Chaque offre affiche
+ses places restantes. Trois formulaires font entrer des données : un tuteur publie une offre pour
+son entreprise (une offre qui finit avant de commencer est refusée), un étudiant candidate, le
+tuteur de l'entreprise retient ou refuse une candidature. Chacun se connecte sous `/comptes/`, et
+chaque action vérifie qui la demande. Les groupes `etudiants` et `tuteurs` se créent avec
+`uv run manage.py creer_groupes`. Une suite de tests pytest couvre les modèles, les pages et les
+accès. La convention de stage et l'évaluation arriveront avec les séances qui en ont besoin.
 
 `uv run manage.py loaddata demo` charge des entreprises, des étudiants, des offres et quelques
-stages fictifs, pour travailler sur une base qui ne soit pas vide. Les tags suivants arrivent au
+stages fictifs, pour travailler sur une base qui ne soit pas vide. Chacun a son compte : un
+étudiant se connecte avec son matricule et `etudiant2026`, un tuteur avec son adresse
+électronique et `mdp_tuteur_2026`, un enseignant avec la sienne et `mdp_enseignant_2026`. Les tags suivants arrivent au
 fil des séances.
