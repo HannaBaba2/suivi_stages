@@ -41,12 +41,14 @@
     {% for candidature in offre.candidatures.all %}
       <li>
         {{ candidature.date_depot }} - {{ candidature.etudiant.matricule }}
-        {% if candidature.statut == 'deposee' %}
+        {% if candidature.statut == 'deposee' and peut_decider %}
           <form method="post" action="{% url 'stages:changer_statut_candidature' candidature.pk %}">
             {% csrf_token %}
             <button name="statut" value="refusee">Refuser ❌</button>
             <button name="statut" value="retenue">Retenir ✅</button>
           </form>
+        {% elif candidature.statut == 'deposee' %}
+          - <em>en attente</em>
         {% elif candidature.statut == 'refusee' %}
           - <em>Refusée ! 😭</em>
         {% elif candidature.statut == 'retenue' %}

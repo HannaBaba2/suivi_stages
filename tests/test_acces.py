@@ -147,3 +147,32 @@ def test_l_offre_est_publiee_pour_l_entreprise_du_tuteur_connecte(
     offre = Offre.objects.get(titre="Stage Python")
     assert offre.entreprise == tuteur_concurrent.entreprise
     assert offre.entreprise != entreprise
+
+
+def _page_offre_avec_une_candidature(client, offre, etudiant):
+    Candidature.objects.create(etudiant=etudiant, offre=offre)
+    return client.get(reverse("stages:detail_offre", args=[offre.pk]))
+
+
+def test_le_tuteur_de_l_entreprise_voit_les_boutons_de_decision(
+    client, offre, etudiants, tuteur
+):
+    client.force_login(tuteur.user)
+    response = _page_offre_avec_une_candidature(client, offre, etudiants[0])
+
+    assert "Retenir" in response.content.decode()
+
+
+def test_un_anonyme_ne_voit_pas_les_boutons_de_decision(client, offre, etudiants):
+    response = _page_offre_avec_une_candidature(client, offre, etudiants[0])
+
+    assert "Retenir" not in response.content.decode()
+
+
+def test_un_tuteur_concurrent_ne_voit_pas_les_boutons_de_decision(
+    client, offre, etudiants, tuteur_concurrent
+):
+    client.force_login(tuteur_concurrent.user)
+    response = _page_offre_avec_une_candidature(client, offre, etudiants[0])
+
+    assert "Retenir" not in response.content.decode()

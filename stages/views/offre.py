@@ -32,10 +32,20 @@ def detail_offre(request, pk):
         ),
         pk=pk,
     )
+    # Confort d'affichage seulement : c'est la vue changer_statut_candidature
+    # qui refuse, et ce sont ses tests qui le garantissent.
+    peut_decider = (
+        request.user.has_perm("stages.change_candidature")
+        and offre.entreprise.tuteurs.filter(user=request.user).exists()
+    )
     return render(
         request,
         "stages/detail_offre.html",
-        {"offre": offre, "candidatures_nb": offre.candidatures.count()},
+        {
+            "offre": offre,
+            "candidatures_nb": offre.candidatures.count(),
+            "peut_decider": peut_decider,
+        },
     )
 
 
