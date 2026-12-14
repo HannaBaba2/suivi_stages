@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "stages",
 ]
 
+LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "stages:liste_offres"
 LOGOUT_REDIRECT_URL = "stages:liste_offres"
 

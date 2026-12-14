@@ -9,7 +9,7 @@ def test_un_anonyme_est_renvoyé_à_la_connexion(client, offre):
     )
 
     assert response.status_code == 302
-    assert response.headers["Location"].startswith("/accounts/login")
+    assert response.headers["Location"].startswith(reverse("login"))
     assert not Candidature.objects.exists()
 
 
@@ -78,7 +78,7 @@ def test_un_anonyme_ne_peut_pas_changer_le_statut_d_une_candidature(
     )
 
     assert response.status_code == 302
-    assert response.headers["Location"].startswith("/accounts/login")
+    assert response.headers["Location"].startswith(reverse("login"))
     candidature.refresh_from_db()
     assert candidature.statut == Candidature.Statut.DEPOSEE
 
@@ -115,7 +115,7 @@ def test_un_anonyme_ne_peut_pas_publier_une_offre(client, entreprise):
     response = client.post(reverse("stages:publier_offre"), DONNEES_OFFRE)
 
     assert response.status_code == 302
-    assert response.headers["Location"].startswith("/accounts/login")
+    assert response.headers["Location"].startswith(reverse("login"))
     assert not Offre.objects.filter(titre="Stage Python").exists()
 
 
