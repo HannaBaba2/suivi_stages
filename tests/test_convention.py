@@ -111,3 +111,26 @@ def test_premiere_convention_2028_repart_a_001(db, offre, tuteur):
         stage2 = creer_stage(offre, tuteur, 2)
         convention_2028 = Convention.objects.create(stage=stage2)
         assert convention_2028.numero == "CONV-2028-001"
+
+
+
+# Test 3 : enregistrer de nouveau une convention existante ne change pas son numéro
+def test_re_enregistrer_convention_ne_change_pas_numero(db, offre, tuteur):
+
+    with patch("stages.models.convention.date") as fausse_date:
+
+        # 1. On crée la convention en 2027
+        
+        fausse_date.today.return_value = datetime.date(2027, 5, 10)
+        stage1 = creer_stage(offre, tuteur, 1)
+        convention = Convention.objects.create(stage=stage1)
+        assert convention.numero == "CONV-2027-001"
+
+        # 2. Plus tard (même en 2028), on la modifie et on la ré-enregistre
+        fausse_date.today.return_value = datetime.date(2028, 2, 15)
+        convention.date_de_signature = datetime.date(2028, 2, 15)
+        convention.save()
+
+        # 3. On recharge depuis la base et on vérifie que le numéro n'a pas bougé
+        convention.refresh_from_db()
+        assert convention.numero == "CONV-2027-001"
