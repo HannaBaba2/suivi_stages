@@ -6,6 +6,7 @@ from .offre import Offre
 
 class Candidature(models.Model):
     class Statut(models.TextChoices):
+        
         DEPOSEE = "deposee", "Déposée"
         RETENUE = "retenue", "Retenue"
         REFUSEE = "refusee", "Refusée"

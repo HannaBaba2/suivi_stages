@@ -45,3 +45,6 @@ class Convention(models.Model):
 
     def __str__(self):
         return f"Convention {self.numero} pour le stage {self.stage}"
+
+
+

@@ -57,7 +57,6 @@ class StageAdmin(admin.ModelAdmin):
     list_display = ["sujet", "candidature", "tuteur_entreprise", "enseignant_referent"]
 
 
-
 @admin.register(Convention)
 class ConventionAdmin(admin.ModelAdmin):
     list_display = ("numero", "stage", "date_de_signature")

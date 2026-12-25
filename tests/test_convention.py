@@ -12,9 +12,27 @@ from stages.models import (
     Convention,
     Stage,
 )
+from unittest.mock import patch
 
-def creer_stage(offre, tuteur, enseignant, numero):
+
+# Fonction utilitaire : crée 1 stage complet et valide à chaque appel
+
+def creer_stage(offre, tuteur, numero):
+
+    tuteur.save()
+    user_ens, _ = User.objects.get_or_create(username="ens1")
+    enseignant, _ = EnseignantReferent.objects.get_or_create(
+        user=user_ens,
+        defaults={
+            "nom": "Kpodar",
+            "prenom": "Yao",
+            "sexe": "M",
+            "date_naissance": datetime.date(1978, 1, 1),
+            "email": "ens@ifnti.example",
+        },
+    )
     etudiant = Etudiant.objects.create(
+
         user=User.objects.create_user(username=f"ETD-{numero}"),
         nom=f"Nom{numero}",
         prenom="Prenom",
@@ -28,25 +46,47 @@ def creer_stage(offre, tuteur, enseignant, numero):
         etudiant=etudiant,
         offre=offre,
         statut=Candidature.Statut.RETENUE,
-        date_depot=datetime.date(2027, 2, 1),
     )
     return Stage.objects.create(
+
         candidature=candidature,
         tuteur_entreprise=tuteur,
         enseignant_referent=enseignant,
         sujet=f"Sujet {numero}",
     )
 
-def test_creation_stage_valide(db, offre, tuteur):
-    tuteur.save()
-    enseignant = EnseignantReferent.objects.create(
-        user=User.objects.create_user(username="ens1"),
-        nom="Kpodar",
-        prenom="Yao",
-        sexe="M",
-        date_naissance=datetime.date(1978, 1, 1),
-        email="ens@ifnti.example",
-    )
+# def test_creation_stage_valide(db, offre, tuteur):
+#     tuteur.save()
+#     enseignant = EnseignantReferent.objects.create(
+#         user=User.objects.create_user(username="ens1"),
+#         nom="Kpodar",
+#         prenom="Yao",
+#         sexe="M",
+#         date_naissance=datetime.date(1978, 1, 1),
+#         email="ens@ifnti.example",
+#     )
 
-    stage1 = creer_stage(offre, tuteur, enseignant, 1)
-    assert stage1.pk is not None
+#     stage1 = creer_stage(offre, tuteur, enseignant, 1)
+#     assert stage1.pk is not None
+
+
+# Test 1 : la première convention de 2027 est CONV-2027-001, la suivante CONV-2027-002
+
+def test_premiere_et_suivante_convention_2027(db, offre, tuteur):
+    with patch("stages.models.convention.date") as fausse_date:
+        
+        # On règle la fausse date en 2027
+        fausse_date.today.return_value = datetime.date(2027, 5, 10)
+
+        # On crée deux stages (avec 3 arguments : offre, tuteur, numero)
+        stage1 = creer_stage(offre, tuteur, 1)
+        stage2 = creer_stage(offre, tuteur, 2)
+
+        # On crée deux conventions
+        convention1 = Convention.objects.create(stage=stage1)
+        convention2 = Convention.objects.create(stage=stage2)
+
+        # On vérifie les numéros générés et que la date de signature est vide
+        assert convention1.numero == "CONV-2027-001"
+        assert convention2.numero == "CONV-2027-002"
+        assert convention1.date_de_signature is None
