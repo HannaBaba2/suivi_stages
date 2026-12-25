@@ -74,7 +74,7 @@ def creer_stage(offre, tuteur, numero):
 
 def test_premiere_et_suivante_convention_2027(db, offre, tuteur):
     with patch("stages.models.convention.date") as fausse_date:
-        
+
         # On règle la fausse date en 2027
         fausse_date.today.return_value = datetime.date(2027, 5, 10)
 
@@ -90,3 +90,24 @@ def test_premiere_et_suivante_convention_2027(db, offre, tuteur):
         assert convention1.numero == "CONV-2027-001"
         assert convention2.numero == "CONV-2027-002"
         assert convention1.date_de_signature is None
+
+
+# Test 2 : la première convention de 2028 est CONV-2028-001, même s'il en existe en 2027
+
+
+def test_premiere_convention_2028_repart_a_001(db, offre, tuteur):
+
+    with patch("stages.models.convention.date") as fausse_date:
+
+        # 1. On se place en 2027 et on crée une première convention
+
+        fausse_date.today.return_value = datetime.date(2027, 12, 31)
+        stage1 = creer_stage(offre, tuteur, 1)
+        convention_2027 = Convention.objects.create(stage=stage1)
+        assert convention_2027.numero == "CONV-2027-001"
+
+        # 2. On passe en 2028 et on crée une deuxième convention
+        fausse_date.today.return_value = datetime.date(2028, 1, 1)
+        stage2 = creer_stage(offre, tuteur, 2)
+        convention_2028 = Convention.objects.create(stage=stage2)
+        assert convention_2028.numero == "CONV-2028-001"
