@@ -120,7 +120,7 @@ def test_re_enregistrer_convention_ne_change_pas_numero(db, offre, tuteur):
     with patch("stages.models.convention.date") as fausse_date:
 
         # 1. On crée la convention en 2027
-        
+
         fausse_date.today.return_value = datetime.date(2027, 5, 10)
         stage1 = creer_stage(offre, tuteur, 1)
         convention = Convention.objects.create(stage=stage1)
@@ -134,3 +134,27 @@ def test_re_enregistrer_convention_ne_change_pas_numero(db, offre, tuteur):
         # 3. On recharge depuis la base et on vérifie que le numéro n'a pas bougé
         convention.refresh_from_db()
         assert convention.numero == "CONV-2027-001"
+
+
+# Test 4 : 5 conventions en 2027, on supprime la 3ème -> la suivante porte le numéro CONV-2027-006
+def test_suppression_convention_ne_reutilise_pas_numero(db, offre, tuteur):
+
+    with patch("stages.models.convention.date") as fausse_date:
+        
+        fausse_date.today.return_value = datetime.date(2027, 6, 1)
+
+        # 1. On crée les 5 conventions (numérotées 001 à 005)
+        c1 = Convention.objects.create(stage=creer_stage(offre, tuteur, 1))
+        c2 = Convention.objects.create(stage=creer_stage(offre, tuteur, 2))
+        c3 = Convention.objects.create(stage=creer_stage(offre, tuteur, 3))
+        c4 = Convention.objects.create(stage=creer_stage(offre, tuteur, 4))
+        c5 = Convention.objects.create(stage=creer_stage(offre, tuteur, 5))
+
+        assert c5.numero == "CONV-2027-005"
+
+        # 2. On supprime la 3ème convention (CONV-2027-003)
+        c3.delete()
+
+        # 3. La suivante doit porter le numéro CONV-2027-006
+        c6 = Convention.objects.create(stage=creer_stage(offre, tuteur, 6))
+        assert c6.numero == "CONV-2027-006"
