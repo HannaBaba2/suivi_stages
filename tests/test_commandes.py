@@ -36,6 +36,6 @@ def test_creer_groupes_deux_fois_ne_duplique_rien(etudiants, tuteur):
     call_command("creer_groupes")
     call_command("creer_groupes")
 
-    assert Group.objects.count() == 2
+    assert Group.objects.count() == 3
     assert Group.objects.get(name="tuteurs").user_set.count() == 1
     assert _codenames("tuteurs") == {"change_candidature", "add_offre"}

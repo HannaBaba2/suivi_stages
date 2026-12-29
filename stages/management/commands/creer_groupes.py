@@ -1,12 +1,13 @@
 from django.contrib.auth.models import Group, Permission, User
 from django.core.management.base import BaseCommand
 
-from stages.models import Etudiant, TuteurEntreprise
+from stages.models import EnseignantReferent, Etudiant, TuteurEntreprise
 
 # Un groupe par acteur : ses permissions, et le modèle dont les comptes y entrent.
 GROUPES = {
     "etudiants": (["add_candidature"], Etudiant),
     "tuteurs": (["change_candidature", "add_offre"], TuteurEntreprise),
+    "enseignants": (["consulter_statistiques"], EnseignantReferent),
 }
 
 

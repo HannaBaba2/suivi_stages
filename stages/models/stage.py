@@ -19,5 +19,12 @@ class Stage(models.Model):
     )
     sujet = models.CharField(max_length=200)
 
+
+    class Meta:
+
+        permissions = [
+            ("consulter_statistiques", "Peut consulter les statistiques des stages"),
+        ]
+        
     def __str__(self):
         return f"{self.sujet} ({self.candidature.etudiant})"
