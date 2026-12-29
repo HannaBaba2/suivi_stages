@@ -20,4 +20,9 @@ urlpatterns = [
         views.changer_statut_candidature,
         name="changer_statut_candidature",
     ),
+    path(
+        "stages/<int:stage_id>/convention.pdf",
+        views.telecharger_convention,
+        name="convention_pdf"
+    ),
 ]

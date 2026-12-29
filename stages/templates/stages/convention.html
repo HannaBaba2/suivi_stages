@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Convention de stage {{ convention.numero }}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 2cm;
+    }
+    body {
+      font-family: sans-serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #222;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 0.2em;
+    }
+    .numero {
+      text-align: center;
+      font-weight: bold;
+      font-size: 13pt;
+      margin-bottom: 1em;
+    }
+    .statut-projet {
+      border: 2px solid #b91c1c;
+      color: #b91c1c;
+      text-align: center;
+      font-weight: bold;
+      font-size: 14pt;
+      padding: 8px;
+      margin-bottom: 1.5em;
+    }
+    .statut-signee {
+      text-align: center;
+      font-weight: bold;
+      color: #15803d;
+      margin-bottom: 1.5em;
+    }
+    .bloc {
+      border: 1px solid #ccc;
+      padding: 10px 14px;
+      margin-bottom: 1em;
+    }
+    .bloc h2 {
+      font-size: 11pt;
+      margin: 0 0 6px 0;
+      text-transform: uppercase;
+      color: #1e3a8a;
+    }
+    .signatures {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2.5em;
+    }
+    .signature-box {
+      width: 30%;
+      border: 1px solid #999;
+      height: 100px;
+      padding: 8px;
+      font-size: 10pt;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Convention de stage</h1>
+  <div class="numero">{{ convention.numero }}</div>
+
+  {% if convention.date_de_signature %}
+    <div class="statut-signee">Signée le {{ convention.date_de_signature|date:"j F Y" }}</div>
+  {% else %}
+    <div class="statut-projet">PROJET (non signée)</div>
+  {% endif %}
+
+  {% with stage=convention.stage offre=convention.stage.candidature.offre etudiant=convention.stage.candidature.etudiant %}
+
+    <div class="bloc">
+      <h2>1. L'établissement de formation</h2>
+      <p><strong>IFNTI de Sokodé</strong> — Institut de Formation aux Normes et Technologies de l'Informatique, Sokodé, Togo.</p>
+    </div>
+
+    <div class="bloc">
+      <h2>2. L'entreprise d'accueil</h2>
+      <p>
+        <strong>Nom :</strong> {{ offre.entreprise.nom }}<br>
+        <strong>Ville :</strong> {{ offre.entreprise.ville }}
+      </p>
+    </div>
+
+    <div class="bloc">
+      <h2>3. L'étudiant(e) stagiaire</h2>
+      <p>
+        <strong>Nom et prénom :</strong> {{ etudiant.nom }} {{ etudiant.prenom }}<br>
+        <strong>Matricule :</strong> {{ etudiant.matricule }}<br>
+        <strong>Promotion :</strong> {{ etudiant.promotion }}
+      </p>
+    </div>
+
+    <div class="bloc">
+      <h2>4. Détails du stage</h2>
+      <p>
+        <strong>Sujet :</strong> {{ stage.sujet }}<br>
+        <strong>Période :</strong> du {{ offre.date_debut|date:"j F Y" }} au {{ offre.date_fin|date:"j F Y" }}<br>
+        <strong>Tuteur en entreprise :</strong> {{ stage.tuteur_entreprise.prenom }} {{ stage.tuteur_entreprise.nom }}<br>
+        <strong>Enseignant référent :</strong> {{ stage.enseignant_referent.prenom }} {{ stage.enseignant_referent.nom }}
+      </p>
+    </div>
+
+  {% endwith %}
+
+  <div class="signatures">
+    <div class="signature-box"><strong>L'étudiant</strong></div>
+    <div class="signature-box"><strong>L'entreprise</strong></div>
+    <div class="signature-box"><strong>L'IFNTI</strong></div>
+  </div>
+
+</body>
+</html>

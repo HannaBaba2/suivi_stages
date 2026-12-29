@@ -13,6 +13,12 @@ from stages.models import (
     Stage,
 )
 from unittest.mock import patch
+from io import BytesIO
+from django.urls import reverse
+from pypdf import PdfReader
+from django.db import IntegrityError
+
+
 
 
 # Fonction utilitaire : crée 1 stage complet et valide à chaque appel
@@ -159,7 +165,6 @@ def test_suppression_convention_ne_reutilise_pas_numero(db, offre, tuteur):
         c6 = Convention.objects.create(stage=creer_stage(offre, tuteur, 6))
         assert c6.numero == "CONV-2027-006"
 
-from django.db import IntegrityError
 
 # Test 5 : deux conventions ne peuvent pas porter le même numéro (contrainte base de données)
 def test_deux_conventions_meme_numero_refuse_par_la_base(db, offre, tuteur):
@@ -175,3 +180,96 @@ def test_deux_conventions_meme_numero_refuse_par_la_base(db, offre, tuteur):
         # 3. La base de données doit lever une IntegrityError
         with pytest.raises(IntegrityError):
             c2.save()
+
+
+def extraire_texte_pdf(reponse) -> str:
+    lecteur = PdfReader(BytesIO(reponse.content))
+    return "\n".join(page.extract_text() for page in lecteur.pages)
+
+
+def test_telechargement_et_contenu_pdf_convention(client, offre, tuteur):
+    with patch("stages.models.convention.date") as fausse_date:
+        fausse_date.today.return_value = datetime.date(2027, 5, 10)
+        stage = creer_stage(offre, tuteur, 1)
+        convention = Convention.objects.create(stage=stage)
+
+    url = reverse("stages:convention_pdf", args=[stage.pk])
+
+    # 1. L'étudiant, le tuteur et l'enseignant référent peuvent télécharger le PDF
+    for utilisateur in [
+        stage.candidature.etudiant.user,
+        stage.tuteur_entreprise.user,
+        stage.enseignant_referent.user,
+    ]:
+        client.force_login(utilisateur)
+        reponse = client.get(url)
+
+        assert reponse.status_code == 200
+        assert reponse.headers["Content-Type"] == "application/pdf"
+        assert reponse.headers["Content-Disposition"] == f'attachment; filename="{convention.numero}.pdf"'
+
+    # 2. Vérification du texte à l'intérieur du PDF (non signée)
+    texte = extraire_texte_pdf(reponse)
+    assert convention.numero in texte
+    assert stage.candidature.etudiant.nom in texte
+    assert "IFNTI de Sokodé" in texte
+    assert "PROJET (non signée)" in texte
+
+    # 3. Une fois signée, le PDF affiche "Signée le" et non plus "PROJET"
+    convention.date_de_signature = datetime.date(2027, 5, 20)
+    convention.save()
+
+    reponse_signee = client.get(url)
+    texte_signe = extraire_texte_pdf(reponse_signee)
+    assert "Signée le" in texte_signe
+    assert "PROJET" not in texte_signe
+
+
+
+def test_acces_refuses_convention_pdf(client, offre, tuteur):
+    stage = creer_stage(offre, tuteur, 1)
+    url = reverse("stages:convention_pdf", args=[stage.pk])
+
+    # 1. Visiteur anonyme -> redirection vers la connexion (302)
+    rep_anonyme = client.get(url)
+    assert rep_anonyme.status_code == 302
+    assert rep_anonyme.url.startswith("/comptes/login")
+
+    # 2. Stage sans convention -> 404 même pour l'étudiant du stage
+    client.force_login(stage.candidature.etudiant.user)
+    assert client.get(url).status_code == 404
+
+    # 3. On crée la convention, mais un autre tuteur de la même entreprise essaie d'y accéder -> 404
+    Convention.objects.create(stage=stage)
+    autre_tuteur = TuteurEntreprise.objects.create(
+        user=User.objects.create_user(username="autre_tuteur"),
+        entreprise=offre.entreprise,
+        nom="Mensah",
+        prenom="Koffi",
+        sexe="M",
+        date_naissance=datetime.date(1982, 1, 1),
+        email="koffi@example.com",
+    )
+    client.force_login(autre_tuteur.user)
+    assert client.get(url).status_code == 404
+
+
+def test_nombre_requetes_sql_constant_convention_pdf(client, offre, tuteur, django_assert_num_queries):
+    stage1 = creer_stage(offre, tuteur, 1)
+    Convention.objects.create(stage=stage1)
+
+    stage2 = creer_stage(offre, tuteur, 2)
+    Convention.objects.create(stage=stage2)
+    # On ajoute 3 compétences au deuxième étudiant
+    for nom in ["Python", "Django", "SQL"]:
+        competence, _ = Competence.objects.get_or_create(libelle=nom)
+        stage2.candidature.etudiant.competences.add(competence)  
+
+    # Le téléchargement doit exécuter exactement le même nombre de requêtes (ex: 3 requêtes avec session/user)
+    client.force_login(stage1.candidature.etudiant.user)
+    with django_assert_num_queries(3):
+        client.get(reverse("stages:convention_pdf", args=[stage1.pk]))
+
+    client.force_login(stage2.candidature.etudiant.user)
+    with django_assert_num_queries(3):
+        client.get(reverse("stages:convention_pdf", args=[stage2.pk]))
