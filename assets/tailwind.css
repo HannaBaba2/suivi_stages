@@ -1,0 +1,15 @@
+@import "tailwwwindcss";
+
+ @theme{
+
+    --color-ifnti=#0000a0;
+ }
+
+ @layer components {
+    .champ{@apply mb-4;}
+    .champ > label{@apply block font-semibold;}
+    .champ input:not([type="checkbox"]), .champ textarea{
+
+        @apply block w-full rounded border border-gray-300 px-3 py-2;
+    }
+ }

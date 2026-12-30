@@ -84,3 +84,12 @@ stages fictifs, pour travailler sur une base qui ne soit pas vide. Chacun a son 
 étudiant se connecte avec son matricule et `etudiant2026`, un tuteur avec son adresse
 électronique et `mdp_tuteur_2026`, un enseignant avec la sienne et `mdp_enseignant_2026`. Les tags suivants arrivent au
 fil des séances.
+
+
+
+## Dépendances système (génération PDF)
+
+WeasyPrint nécessite les bibliothèques système suivantes sur Ubuntu/Debian :
+
+    sudo apt install -y libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libffi-dev shared-mime-info
+

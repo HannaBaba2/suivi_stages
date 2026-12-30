@@ -39,8 +39,13 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "stages",
+    "tailwind",
+    "assets",
+    # "theme",
 ]
 
+TAILWIND_APP_NAME = "assets"
+TAILWIND_APP_NAME = "theme"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "stages:liste_offres"
 LOGOUT_REDIRECT_URL = "stages:liste_offres"
@@ -126,3 +131,5 @@ STATIC_URL = "static/"
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+FORM_RENDERER = "stages.rendu.RenduStages"

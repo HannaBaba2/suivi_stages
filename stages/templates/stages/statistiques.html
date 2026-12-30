@@ -1,0 +1,73 @@
+{% extends "stages/base.html" %}
+
+{% block titre %}Statistiques des stages{% endblock %}
+
+{% block contenu %}
+  <h1>Statistiques des stages</h1>
+
+  <h2>1. Taux de placement par promotion</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Promotion</th>
+        <th>Étudiants</th>
+        <th>Étudiants placés</th>
+        <th>Taux de placement</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in promotions %}
+        <tr>
+          <td>{{ p.promotion }}</td>
+          <td>{{ p.nb_etudiants }}</td>
+          <td>{{ p.nb_places }}</td>
+          <td>{{ p.taux }} %</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>2. Bilan par entreprise</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Entreprise</th>
+        <th>Offres publiées</th>
+        <th>Places offertes</th>
+        <th>Candidatures reçues</th>
+        <th>Stages obtenus</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in entreprises %}
+        <tr>
+          <td>{{ e.nom }}</td>
+          <td>{{ e.nb_offres }}</td>
+          <td>{{ e.total_places }}</td>
+          <td>{{ e.nb_candidatures }}</td>
+          <td>{{ e.nb_stages }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>3. Top 5 des compétences demandées</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Compétence</th>
+        <th>Offres demandant cette compétence</th>
+        <th>Étudiants la possédant</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in competences %}
+        <tr>
+          <td>{{ c.libelle }}</td>
+          <td>{{ c.nb_offres }}</td>
+          <td>{{ c.nb_etudiants }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Rapport statistique des stages</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1.8cm;
+    }
+    body {
+      font-family: sans-serif;
+      font-size: 10.5pt;
+      color: #222;
+    }
+    .entete {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: 8px;
+      margin-bottom: 1.5em;
+    }
+    h1 {
+      font-size: 16pt;
+      margin: 0;
+      color: #1e3a8a;
+    }
+    h2 {
+      font-size: 12pt;
+      margin-top: 1.5em;
+      margin-bottom: 0.5em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1em;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="entete">
+    <h1>Suivi des stages — IFNTI Sokodé</h1>
+    <div>Édité le {{ date_du_jour|date:"j F Y" }}</div>
+  </div>
+
+  <h2>1. Taux de placement par promotion</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Promotion</th>
+        <th>Étudiants</th>
+        <th>Étudiants placés</th>
+        <th>Taux de placement</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in promotions %}
+        <tr>
+          <td>{{ p.promotion }}</td>
+          <td>{{ p.nb_etudiants }}</td>
+          <td>{{ p.nb_places }}</td>
+          <td>{{ p.taux }} %</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>2. Bilan par entreprise</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Entreprise</th>
+        <th>Offres publiées</th>
+        <th>Places offertes</th>
+        <th>Candidatures reçues</th>
+        <th>Stages obtenus</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in entreprises %}
+        <tr>
+          <td>{{ e.nom }}</td>
+          <td>{{ e.nb_offres }}</td>
+          <td>{{ e.total_places }}</td>
+          <td>{{ e.nb_candidatures }}</td>
+          <td>{{ e.nb_stages }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>3. Top 5 des compétences demandées</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Compétence</th>
+        <th>Offres demandant cette compétence</th>
+        <th>Étudiants la possédant</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in competences %}
+        <tr>
+          <td>{{ c.libelle }}</td>
+          <td>{{ c.nb_offres }}</td>
+          <td>{{ c.nb_etudiants }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</body>
+</html>

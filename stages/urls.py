@@ -5,6 +5,7 @@ from . import views
 app_name = "stages"
 
 urlpatterns = [
+    
     path("", views.liste_offres, name="liste_offres"),
     path("offres/publier/", views.publier_offre, name="publier_offre"),
     path("offres/<int:pk>/", views.detail_offre, name="detail_offre"),
@@ -20,4 +21,25 @@ urlpatterns = [
         views.changer_statut_candidature,
         name="changer_statut_candidature",
     ),
+    path(
+        "stages/<int:stage_id>/convention.pdf",
+        views.telecharger_convention,
+        name="convention_pdf"
+    ),
+    path(
+
+        "stages/statistiques/", 
+        views.page_statistiques, 
+        name="statistiques"
+        
+        ),
+    path(
+
+        "stages/statistiques.pdf", 
+        views.statistiques_pdf, 
+        name="statistiques_pdf"
+        
+        ),
+
+
 ]
