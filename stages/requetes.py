@@ -1,4 +1,5 @@
-from stages.models import Entreprise, Etudiant
+from stages.models import Candidature, Entreprise, Etudiant
+
 
 def entreprises_avec_au_moins_deux_places():
     # Ajout de .distinct() car le INNER JOIN sur offres duplique les entreprises ayant plusieurs offres >= 2 places
@@ -10,3 +11,14 @@ def etudiants_retenus_a_kara():
         candidatures__statut="retenue",
         candidatures__offre__entreprise__ville="Kara",
     ).distinct()
+
+
+def etudiants_jamais_refuses_a_kara():
+    # On identifie d'abord les candidatures qui cumulent statut="refusee" ET ville="Kara",
+    # puis on exclut les étudiants concernés (évite les deux sous-requêtes NOT IN séparées de exclude()).
+    
+    candidatures_refusees_kara = Candidature.objects.filter(
+        statut="refusee",
+        offre__entreprise__ville="Kara",
+    )
+    return Etudiant.objects.exclude(candidatures__in=candidatures_refusees_kara)

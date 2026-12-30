@@ -2,7 +2,16 @@ import datetime
 import pytest
 from django.contrib.auth.models import User
 from stages.models import Candidature, Entreprise, Etudiant, Offre
-from stages.requetes import entreprises_avec_au_moins_deux_places,etudiants_retenus_a_kara
+from stages.requetes import (
+    
+    entreprises_avec_au_moins_deux_places,
+    etudiants_jamais_refuses_a_kara,
+    etudiants_retenus_a_kara,
+
+
+)
+
+
 
 
 @pytest.fixture
@@ -84,3 +93,9 @@ def test_etudiants_retenus_a_kara(monde):
     """Chaîner deux filter() crée deux jointures distinctes sur candidatures et mélange une candidature retenue ailleurs avec une candidature refusée à Kara."""
     resultat = list(etudiants_retenus_a_kara())
     assert resultat == [monde["kodjo"]]
+
+
+def test_etudiants_jamais_refuses_a_kara(monde):
+    """exclude() avec deux conditions sur une relation multiple génère deux sous-requêtes NOT IN séparées au lieu de vérifier la conjonction sur une même candidature."""
+    resultat = set(etudiants_jamais_refuses_a_kara())
+    assert resultat == {monde["kodjo"], monde["yawa"], monde["essi"]}
