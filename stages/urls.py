@@ -27,10 +27,19 @@ urlpatterns = [
         name="convention_pdf"
     ),
     path(
+
         "stages/statistiques/", 
         views.page_statistiques, 
         name="statistiques"
         
         ),
+    path(
+
+        "stages/statistiques.pdf", 
+        views.statistiques_pdf, 
+        name="statistiques_pdf"
+        
+        ),
+
 
 ]

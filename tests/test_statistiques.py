@@ -14,6 +14,8 @@ from stages.models import (
     TuteurEntreprise,
 )
 from stages.stats import stats_competences, stats_entreprises, stats_promotions
+from io import BytesIO
+from pypdf import PdfReader
 
 
 @pytest.fixture
@@ -204,3 +206,29 @@ def test_nombre_requetes_sql_constant_statistiques(client, enseignant_autorise, 
 
     with django_assert_num_queries(7):
         client.get(url)
+
+
+def test_rapport_statistiques_pdf(client, etudiants, enseignant_autorise, offre, tuteur):
+    url = reverse("stages:statistiques_pdf")
+
+    # 1. Refus pour anonyme (302) et étudiant (403)
+    assert client.get(url).status_code == 302
+    client.force_login(etudiants[0].user)
+    assert client.get(url).status_code == 403
+
+    # 2. On place 1 étudiant sur 3 de la promotion 2027 -> taux attendu : 33 %
+    tuteur.save()
+    cand = Candidature.objects.create(etudiant=etudiants[0], offre=offre, statut=Candidature.Statut.RETENUE)
+    Stage.objects.create(candidature=cand, tuteur_entreprise=tuteur, enseignant_referent=enseignant_autorise, sujet="Sujet")
+
+    # 3. L'enseignant référent télécharge le PDF
+    client.force_login(enseignant_autorise.user)
+    reponse = client.get(url)
+
+    assert reponse.status_code == 200
+    assert reponse.headers["Content-Type"] == "application/pdf"
+
+    lecteur = PdfReader(BytesIO(reponse.content))
+    texte = "\n".join(page.extract_text() for page in lecteur.pages)
+    assert "33 %" in texte
+    assert "Édité le" in texte
