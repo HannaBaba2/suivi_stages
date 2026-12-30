@@ -2,7 +2,7 @@ import datetime
 import pytest
 from django.contrib.auth.models import User
 from stages.models import Candidature, Entreprise, Etudiant, Offre
-from stages.requetes import entreprises_avec_au_moins_deux_places
+from stages.requetes import entreprises_avec_au_moins_deux_places,etudiants_retenus_a_kara
 
 
 @pytest.fixture
@@ -77,3 +77,10 @@ def test_entreprises_avec_au_moins_deux_places(monde):
     """Sans distinct(), une entreprise ayant plusieurs offres de 2 places ou plus apparaît en double à cause de la jointure."""
     resultat = list(entreprises_avec_au_moins_deux_places())
     assert resultat == [monde["sokode_num"]]
+
+
+
+def test_etudiants_retenus_a_kara(monde):
+    """Chaîner deux filter() crée deux jointures distinctes sur candidatures et mélange une candidature retenue ailleurs avec une candidature refusée à Kara."""
+    resultat = list(etudiants_retenus_a_kara())
+    assert resultat == [monde["kodjo"]]
