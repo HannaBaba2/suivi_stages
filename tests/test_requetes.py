@@ -8,6 +8,8 @@ from stages.requetes import (
     etudiants_jamais_refuses_a_kara,
     etudiants_retenus_a_kara,
     nb_candidatures_retenues_par_entreprise,
+    offres_plus_de_candidatures_que_de_places,
+
 
 )
 
@@ -72,6 +74,9 @@ def monde(db):
         "sokode_num": sokode_num,
         "kara_log": kara_log,
         "lome_data": lome_data,
+        "offre_django": offre_django,
+        "offre_reseau": offre_reseau,
+        "offre_python": offre_python,
         "afi": afi,
         "kodjo": kodjo,
         "yawa": yawa,
@@ -109,3 +114,9 @@ def test_nb_candidatures_retenues_par_entreprise(monde):
         "Kara Logiciels": 1,
         "Lomé Data": 0,
     }
+
+def test_offres_plus_de_candidatures_que_de_places(monde):
+    """La comparaison entre une agrégation Count() et une colonne F('nb_places') s'exécute en SQL via la clause HAVING (après GROUP BY) et non WHERE."""
+    resultat = set(offres_plus_de_candidatures_que_de_places())
+    assert resultat == {monde["offre_django"], monde["offre_python"]}
+

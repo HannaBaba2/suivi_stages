@@ -1,5 +1,5 @@
-from django.db.models import Count, Q
-from stages.models import Candidature, Entreprise, Etudiant
+from django.db.models import Count, F, Q
+from stages.models import Candidature, Entreprise, Etudiant,Offre
 
 
 def entreprises_avec_au_moins_deux_places():
@@ -33,4 +33,11 @@ def nb_candidatures_retenues_par_entreprise():
             "offres__candidatures",
             filter=Q(offres__candidatures__statut="retenue"),
         )
+    )
+
+def offres_plus_de_candidatures_que_de_places():
+    # F("nb_places") permet de comparer l'annotation Count(...) à la colonne nb_places en base.
+    # En SQL, cette condition est placée dans la clause HAVING car elle porte sur un agrégat (COUNT).
+    return Offre.objects.annotate(nb_candidatures=Count("candidatures")).filter(
+        nb_candidatures__gt=F("nb_places")
     )
