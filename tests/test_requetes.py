@@ -7,7 +7,7 @@ from stages.requetes import (
     entreprises_avec_au_moins_deux_places,
     etudiants_jamais_refuses_a_kara,
     etudiants_retenus_a_kara,
-
+    nb_candidatures_retenues_par_entreprise,
 
 )
 
@@ -99,3 +99,13 @@ def test_etudiants_jamais_refuses_a_kara(monde):
     """exclude() avec deux conditions sur une relation multiple génère deux sous-requêtes NOT IN séparées au lieu de vérifier la conjonction sur une même candidature."""
     resultat = set(etudiants_jamais_refuses_a_kara())
     assert resultat == {monde["kodjo"], monde["yawa"], monde["essi"]}
+
+
+def test_nb_candidatures_retenues_par_entreprise(monde):
+    """Annoter avant filter() provoque un produit cartésien (5x2=10), tandis que filter() avant annotate() élimine Lomé Data qui a 0 candidature retenue."""
+    comptes = {e.nom: e.nb for e in nb_candidatures_retenues_par_entreprise()}
+    assert comptes == {
+        "Sokodé Numérique": 2,
+        "Kara Logiciels": 1,
+        "Lomé Data": 0,
+    }

@@ -1,3 +1,4 @@
+from django.db.models import Count, Q
 from stages.models import Candidature, Entreprise, Etudiant
 
 
@@ -16,9 +17,20 @@ def etudiants_retenus_a_kara():
 def etudiants_jamais_refuses_a_kara():
     # On identifie d'abord les candidatures qui cumulent statut="refusee" ET ville="Kara",
     # puis on exclut les étudiants concernés (évite les deux sous-requêtes NOT IN séparées de exclude()).
-    
+
     candidatures_refusees_kara = Candidature.objects.filter(
         statut="refusee",
         offre__entreprise__ville="Kara",
     )
     return Etudiant.objects.exclude(candidatures__in=candidatures_refusees_kara)
+
+
+def nb_candidatures_retenues_par_entreprise():
+    # Count(..., filter=Q(...)) génère un CASE WHEN en SQL : il conserve toutes les entreprises
+    # (LEFT OUTER JOIN) et ne compte que les candidatures retenues sans produit cartésien.
+    return Entreprise.objects.annotate(
+        nb=Count(
+            "offres__candidatures",
+            filter=Q(offres__candidatures__statut="retenue"),
+        )
+    )
